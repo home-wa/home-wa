@@ -105,6 +105,27 @@ collections:
           - { label: FAQ card heading, name: faq_card_heading, widget: string }
           - { label: FAQ card text, name: faq_card_body, widget: text }
           - { label: FAQ card button, name: faq_card_button, widget: string, hint: "Opens an email to the contact address." }
+          - label: Show volunteer section
+            name: volunteer_show
+            widget: boolean
+            default: true
+            hint: "Turn off to hide the volunteer photo and text, and its Volunteer link in the header."
+          - { label: Volunteer heading, name: volunteer_heading, widget: string }
+          - { label: Volunteer text, name: volunteer_body, widget: markdown, buttons: [bold, italic, link], editor_components: [] }
+          - { label: Volunteer contact lead-in, name: volunteer_contact_before, widget: string, hint: "The words before the name. Default: Reach out to" }
+          - { label: Volunteer contact name, name: volunteer_contact_name, widget: string }
+          - label: Volunteer contact email
+            name: volunteer_contact_email
+            widget: string
+            required: false
+            hint: "If this is filled in, the name becomes a mailto link. Lisa Bailey is on the board list without an email, so leave this blank to keep her name as plain text."
+          - { label: Volunteer contact ending, name: volunteer_contact_after, widget: string, hint: "The words after the name. Default: for more info." }
+          - label: Volunteer photo
+            name: volunteer_image
+            widget: image
+            required: false
+            hint: "Shown beside the volunteer text. Clear the field to keep the text and hide the photo."
+          - { label: Volunteer photo alt text, name: volunteer_alt, widget: string, required: false }
           - { label: Contact heading, name: contact_heading, widget: string }
           - { label: Contact intro, name: contact_body, widget: markdown, buttons: [bold, italic, link], editor_components: [] }
           - label: Board

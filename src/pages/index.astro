@@ -52,6 +52,7 @@ const nav = [
   ['events', 'Events'],
   ['leadership', 'Leadership'],
   ['graduation', 'Graduation'],
+  ['volunteer', 'Volunteer'],
   ['faq', 'FAQ'],
   ['contact', 'Contact'],
 ];
@@ -81,6 +82,9 @@ const logoAlt = 'H.O.M.E. — Home Oriented Meaningful Education';
 const logo = '/uploads/home-logo.png';
 const heroOn = showImg(data.hero_image);
 const aboutOn = showImg(data.about_image);
+const volunteerOn = data.volunteer_show !== false;
+const volunteerImg = showImg(data.volunteer_image);
+const volunteerEmail = (data.volunteer_contact_email || '').trim();
 ---
 <!doctype html>
 <html lang="en">
@@ -117,7 +121,7 @@ const aboutOn = showImg(data.about_image);
   <div class="wrap header-bar">
     <a href="#top" class="logo" aria-label="H.O.M.E. home"><img src={logo} alt={logoAlt} width="1453" height="557" /></a>
     <nav aria-label="Page sections" class="nav-desktop">
-      {nav.map(([id, label]) => <a href={`#${id}`} class="navlink">{label}</a>)}
+      {nav.map(([id, label]) => <a href={`#${id}`} class="navlink" data-cms-show={id === 'volunteer' ? 'volunteer_show' : undefined} hidden={id === 'volunteer' && !volunteerOn}>{label}</a>)}
     </nav>
     <nav aria-label="Member actions" class="member-actions">
       <a href={login} class="textlink util-desktop" data-cms-href="login_url">Member Login</a>
@@ -134,7 +138,7 @@ const aboutOn = showImg(data.about_image);
     </nav>
   </div>
   <nav id="mobile-menu" aria-label="Page sections (mobile)" class="mobile-menu" hidden>
-    {nav.map(([id, label]) => <a href={`#${id}`} class="mlink">{label}</a>)}
+    {nav.map(([id, label]) => <a href={`#${id}`} class="mlink" data-cms-show={id === 'volunteer' ? 'volunteer_show' : undefined} hidden={id === 'volunteer' && !volunteerOn}>{label}</a>)}
     <a href={portal} class="mlink" data-cms-href="portal_url">Member events</a>
     <a href={login} class="mlink mlink-login" data-cms-href="login_url">Member Login</a>
   </nav>
@@ -290,6 +294,23 @@ const aboutOn = showImg(data.about_image);
           <span class="plain" data-plain-fallback data-cms="graduation_link_label" hidden={!!gradHref}>{data.graduation_link_label}</span>
         </p>
       </div>
+    </div>
+  </section>
+
+  <section id="volunteer" class="section" aria-labelledby="volunteer-h" data-cms-show="volunteer_show" hidden={!volunteerOn}>
+    <div class="wrap volunteer-grid">
+      <div class="volunteer-copy">
+        <h2 id="volunteer-h" data-cms="volunteer_heading">{data.volunteer_heading}</h2>
+        <div class="prose" data-cms-md="volunteer_body" set:html={md(data.volunteer_body)} />
+        <p class="volunteer-reach"><span data-cms="volunteer_contact_before">{data.volunteer_contact_before}</span> <a class="textlink" href={volunteerEmail ? `mailto:${volunteerEmail}` : undefined} data-cms="volunteer_contact_name" data-cms-mailto="volunteer_contact_email" data-volunteer-link hidden={!volunteerEmail}>{data.volunteer_contact_name}</a><span data-volunteer-name data-cms="volunteer_contact_name" hidden={!!volunteerEmail}>{data.volunteer_contact_name}</span> <span data-cms="volunteer_contact_after">{data.volunteer_contact_after}</span></p>
+      </div>
+      <figure class="photo-slot volunteer-photo" data-cms-slot="volunteer_image" hidden={!volunteerImg}>
+        <picture>
+          {data.volunteer_image === '/uploads/volunteer.jpg' && <source srcset="/uploads/volunteer.avif" type="image/avif" data-srcset="/uploads/volunteer.avif" data-cms-picture="volunteer_image" />}
+          {data.volunteer_image === '/uploads/volunteer.jpg' && <source srcset="/uploads/volunteer.webp" type="image/webp" data-srcset="/uploads/volunteer.webp" data-cms-picture="volunteer_image" />}
+          <img class="photo" src={volunteerImg ? data.volunteer_image : undefined} alt={data.volunteer_alt || ''} data-cms-img="volunteer_image" data-cms-alt="volunteer_alt" data-cms-fallback="/uploads/volunteer.jpg" width="1600" height="1067" loading="lazy" decoding="async" />
+        </picture>
+      </figure>
     </div>
   </section>
 

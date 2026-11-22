@@ -127,6 +127,12 @@ a.optional-link.is-pending:hover,a.optional-link:not([href]):hover{color:var(--i
 .tile-mint{background:var(--mint);color:var(--green-text)}
 .tile-teal{background:var(--teal);color:var(--blue-bright)}
 
+/* Volunteer. Text, then the photo, stacked on mobile. Photo sits on the right from 900px. */
+.volunteer-grid{display:flex;flex-direction:column;gap:28px}
+.volunteer-copy{display:flex;flex-direction:column;gap:16px;max-width:68ch}
+.volunteer-reach{margin:0;color:var(--ink-soft);max-width:68ch}
+.volunteer-photo .photo{aspect-ratio:3/2}
+
 /* Events: members-only calendar. */
 .events-group{display:flex;flex-direction:column;gap:16px}
 .pair{display:flex;flex-direction:column;gap:16px}
@@ -294,6 +300,8 @@ a.optional-link.is-pending:hover,a.optional-link:not([href]):hover{color:var(--i
   .about-grid:has(.photo-slot:not([hidden])){display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:64px;align-items:start}
   .about-grid:has(.photo-slot:not([hidden])) .about-photo{order:-1}
   .about-grid:has(.photo-slot:not([hidden])) .about-copy{max-width:none}
+  .volunteer-grid:has(.photo-slot:not([hidden])){display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:64px;align-items:center}
+  .volunteer-grid:has(.photo-slot:not([hidden])) .volunteer-copy{max-width:none}
   .about-copy{gap:18px}
   .prose{gap:16px}
   .facts{flex-direction:row;flex-wrap:wrap;gap:6px 28px;align-items:baseline;padding:4px 0 0}

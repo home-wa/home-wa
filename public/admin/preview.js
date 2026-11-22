@@ -114,6 +114,7 @@
         var key = el.getAttribute('data-cms-img');
         var v = data[key];
         var slot = el.closest('[data-cms-slot]');
+        var picture = el.closest('picture');
         if (v) {
           var a = props.getAsset(v);
           el.src = a ? a.toString() : v;
@@ -121,6 +122,15 @@
         } else {
           el.removeAttribute('src');
           if (slot) slot.hidden = true;
+        }
+        if (picture) {
+          var fallback = el.getAttribute('data-cms-fallback') || '';
+          var current = el.getAttribute('src') || '';
+          var useBuilt = !!fallback && (current === fallback || current.endsWith(fallback));
+          picture.querySelectorAll('source[data-cms-picture="' + key + '"]').forEach(function (source) {
+            if (useBuilt) source.setAttribute('srcset', source.getAttribute('data-srcset') || source.getAttribute('srcset') || '');
+            else source.removeAttribute('srcset');
+          });
         }
         var altKey = el.getAttribute('data-cms-alt');
         el.alt = (altKey && data[altKey]) || '';
@@ -178,8 +188,17 @@
         });
       });
       node.querySelectorAll('[data-cms-mailto]').forEach(function (a) {
-        var email = get(data, a.getAttribute('data-cms-mailto')) || '';
+        var email = String(get(data, a.getAttribute('data-cms-mailto')) || '').trim();
         if (email) a.setAttribute('href', 'mailto:' + email);
+        else a.removeAttribute('href');
+        if (a.hasAttribute('data-volunteer-link')) {
+          a.hidden = !email;
+          var plain = a.parentElement && a.parentElement.querySelector('[data-volunteer-name]');
+          if (plain) plain.hidden = !!email;
+        }
+      });
+      node.querySelectorAll('[data-cms-show]').forEach(function (el) {
+        el.hidden = data[el.getAttribute('data-cms-show')] === false;
       });
       node.querySelectorAll('[data-cms-href]').forEach(function (a) {
         a.setAttribute('href', realUrl(get(data, a.getAttribute('data-cms-href'))) || '#');
