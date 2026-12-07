@@ -341,25 +341,10 @@ const volunteerEmail = (data.volunteer_contact_email || '').trim();
   </section>
 
   <section id="contact" class="section" aria-labelledby="contact-h">
-    <div class="wrap contact-grid">
-      <div class="contact-copy">
-        <div class="section-head">
-          <span class="eyebrow">The board</span>
-          <h2 id="contact-h" data-cms="contact_heading">{data.contact_heading}</h2>
-        </div>
-        <div class="prose contact-intro" data-cms-md="contact_body" set:html={md(data.contact_body)} />
-      </div>
-      <ul class="board" data-cms-repeater="board">
-        {data.board.map((m) => (
-          <li class="board-card">
-            <div class="board-who">
-              <h3 data-field="name">{m.name}</h3>
-              <p class="board-role" data-field="role">{m.role}</p>
-            </div>
-            <a class="textlink board-email" href={m.email ? `mailto:${m.email}` : undefined} data-field="email" data-field-mailto="email" hidden={!m.email}>{m.email}</a>
-          </li>
-        ))}
-      </ul>
+    <div class="wrap contact-copy">
+      <h2 id="contact-h" data-cms="contact_heading">{data.contact_heading}</h2>
+      <div class="prose contact-intro" data-cms-md="contact_body" set:html={md(data.contact_body)} />
+      <p class="contact-reach"><span data-cms="contact_label">{data.contact_label}</span> <a class="textlink" href={mailto} data-cms="contact_email" data-cms-mailto="contact_email">{email}</a></p>
     </div>
   </section>
 

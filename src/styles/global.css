@@ -171,7 +171,7 @@ a.optional-link.is-pending:hover,a.optional-link:not([href]):hover{color:var(--i
 .doc-label{font-family:var(--body);font-weight:600;font-size:17px;color:inherit;line-height:1.4}
 .doc-intro span{font-weight:400;color:inherit}
 .link-note{color:var(--muted);font-size:15px}
-.link-note[hidden],.board-email[hidden]{display:none !important}
+.link-note[hidden]{display:none !important}
 
 /* Graduation */
 .grad-row{display:flex;flex-direction:column;gap:16px}
@@ -211,22 +211,11 @@ a.optional-link.is-pending:hover,a.optional-link:not([href]):hover{color:var(--i
 .ask-card p{color:var(--ink-soft);font-size:16px}
 .ask-btn{align-self:flex-start}
 
-/* Contact. Heading and intro on the left, the board as a directory on the right (stacked on mobile).
-   One row per person, so any number of board members lays out cleanly. */
-.contact-grid{display:flex;flex-direction:column;gap:24px}
-.contact-copy{display:flex;flex-direction:column;gap:20px;min-width:0}
+/* Contact. Heading, intro, and one mailto line, in the same type and width as other text sections. */
+.contact-copy{display:flex;flex-direction:column;gap:20px;min-width:0;max-width:72ch}
 .contact-intro{max-width:68ch}
-.board{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;min-width:0}
-.board-card{background:none;border-top:1px solid var(--line);padding:16px 0;display:flex;flex-direction:column;gap:6px;min-width:0}
-.board-card:last-child{padding-bottom:0}
-.board-who{display:flex;flex-direction:column;gap:2px;min-width:0}
-.board-card h3{font-size:18px;font-weight:700}
-.board-role{color:var(--muted);font-weight:600;font-size:15px}
-.board-email{align-self:flex-start;overflow-wrap:anywhere;font-size:16px}
-@media (min-width:600px){
-  .board-card{flex-direction:row;align-items:center;justify-content:space-between;gap:8px 24px}
-  .board-email{align-self:center;flex-shrink:0;overflow-wrap:normal}
-}
+.contact-reach{margin:0;color:var(--ink-soft)}
+.contact-reach .textlink{overflow-wrap:anywhere}
 
 /* Final CTA */
 .cta{background:var(--cta-bg)}
@@ -336,11 +325,7 @@ a.optional-link.is-pending:hover,a.optional-link:not([href]):hover{color:var(--i
   .faq-list{grid-area:list}
   .ask-card{grid-area:card}
   .faq summary h3{font-size:20px}
-  .contact-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,5vw,64px);align-items:start}
   .contact-copy{gap:28px}
-  .board-card{padding:18px 0}
-  .board-card:first-child{border-top:none;padding-top:0}
-  .board-card h3{font-size:19px}
   .cta-inner{padding-top:80px;padding-bottom:80px;gap:16px}
   .cta h2{font-size:40px}
   .cta p{font-size:19px;max-width:46ch}
