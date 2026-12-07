@@ -118,7 +118,7 @@ collections:
             name: volunteer_contact_email
             widget: string
             required: false
-            hint: "If this is filled in, the name becomes a mailto link. Lisa Bailey is on the board list without an email, so leave this blank to keep her name as plain text."
+            hint: "If this is filled in, the name becomes a mailto link. Leave this blank to show the name as plain text."
           - { label: Volunteer contact ending, name: volunteer_contact_after, widget: string, hint: "The words after the name. Default: for more info." }
           - label: Volunteer photo
             name: volunteer_image
@@ -128,17 +128,10 @@ collections:
           - { label: Volunteer photo alt text, name: volunteer_alt, widget: string, required: false }
           - { label: Contact heading, name: contact_heading, widget: string }
           - { label: Contact intro, name: contact_body, widget: markdown, buttons: [bold, italic, link], editor_components: [] }
-          - label: Board
-            name: board
-            widget: list
-            summary: "{{name}} — {{role}}"
-            fields:
-              - { label: Name, name: name, widget: string }
-              - { label: Role, name: role, widget: string }
-              - { label: Email, name: email, widget: string, required: false, hint: "Leave blank to list the name and role only." }
+          - { label: Contact line label, name: contact_label, widget: string, hint: "The words before the email address. Default: Contact us:" }
+          - { label: Contact email, name: contact_email, widget: string, hint: "Shown as a mailto link after the contact line label. The FAQ card button and the footer email use this same address." }
           - { label: Closing heading, name: cta_heading, widget: string }
           - { label: Closing text, name: cta_text, widget: string }
-          - { label: Contact email, name: contact_email, widget: string }
           - label: Enrollment open
             name: enrollmentOpen
             widget: boolean
